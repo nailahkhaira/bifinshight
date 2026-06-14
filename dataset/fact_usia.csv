@@ -1,0 +1,241 @@
+id_waktu,id_kualitas,id_usia,jumlah_rekening,tahun,bulan,kuartal,semester,kode_kualitas,nama_kualitas,nama_usia
+1,1,1,124721,2025,2025-01,Q1,S1,001,Pendanaan Lancar,≤19 Tahun
+1,1,2,10498412,2025,2025-01,Q1,S1,001,Pendanaan Lancar,19–34 Tahun
+1,1,3,6294275,2025,2025-01,Q1,S1,001,Pendanaan Lancar,35–54 Tahun
+1,1,4,604277,2025,2025-01,Q1,S1,001,Pendanaan Lancar,>54 Tahun
+1,2,1,19938,2025,2025-01,Q1,S1,002,Pendanaan Dalam Perhatian Khusus,≤19 Tahun
+1,2,2,1323210,2025,2025-01,Q1,S1,002,Pendanaan Dalam Perhatian Khusus,19–34 Tahun
+1,2,3,825539,2025,2025-01,Q1,S1,002,Pendanaan Dalam Perhatian Khusus,35–54 Tahun
+1,2,4,71809,2025,2025-01,Q1,S1,002,Pendanaan Dalam Perhatian Khusus,>54 Tahun
+1,3,1,15813,2025,2025-01,Q1,S1,003,Pendanaan Kurang Lancar,≤19 Tahun
+1,3,2,801432,2025,2025-01,Q1,S1,003,Pendanaan Kurang Lancar,19–34 Tahun
+1,3,3,515175,2025,2025-01,Q1,S1,003,Pendanaan Kurang Lancar,35–54 Tahun
+1,3,4,43428,2025,2025-01,Q1,S1,003,Pendanaan Kurang Lancar,>54 Tahun
+1,4,1,13044,2025,2025-01,Q1,S1,004,Pendanaan Diragukan,≤19 Tahun
+1,4,2,701868,2025,2025-01,Q1,S1,004,Pendanaan Diragukan,19–34 Tahun
+1,4,3,469106,2025,2025-01,Q1,S1,004,Pendanaan Diragukan,35–54 Tahun
+1,4,4,39941,2025,2025-01,Q1,S1,004,Pendanaan Diragukan,>54 Tahun
+1,5,1,18771,2025,2025-01,Q1,S1,005,Pendanaan Macet,≤19 Tahun
+1,5,2,469297,2025,2025-01,Q1,S1,005,Pendanaan Macet,19–34 Tahun
+1,5,3,263448,2025,2025-01,Q1,S1,005,Pendanaan Macet,35–54 Tahun
+1,5,4,31074,2025,2025-01,Q1,S1,005,Pendanaan Macet,>54 Tahun
+2,1,1,126612,2025,2025-02,Q1,S1,001,Pendanaan Lancar,≤19 Tahun
+2,1,2,10634352,2025,2025-02,Q1,S1,001,Pendanaan Lancar,19–34 Tahun
+2,1,3,6512339,2025,2025-02,Q1,S1,001,Pendanaan Lancar,35–54 Tahun
+2,1,4,614157,2025,2025-02,Q1,S1,001,Pendanaan Lancar,>54 Tahun
+2,2,1,19733,2025,2025-02,Q1,S1,002,Pendanaan Dalam Perhatian Khusus,≤19 Tahun
+2,2,2,1400493,2025,2025-02,Q1,S1,002,Pendanaan Dalam Perhatian Khusus,19–34 Tahun
+2,2,3,858971,2025,2025-02,Q1,S1,002,Pendanaan Dalam Perhatian Khusus,35–54 Tahun
+2,2,4,65087,2025,2025-02,Q1,S1,002,Pendanaan Dalam Perhatian Khusus,>54 Tahun
+2,3,1,14278,2025,2025-02,Q1,S1,003,Pendanaan Kurang Lancar,≤19 Tahun
+2,3,2,806940,2025,2025-02,Q1,S1,003,Pendanaan Kurang Lancar,19–34 Tahun
+2,3,3,524428,2025,2025-02,Q1,S1,003,Pendanaan Kurang Lancar,35–54 Tahun
+2,3,4,41915,2025,2025-02,Q1,S1,003,Pendanaan Kurang Lancar,>54 Tahun
+2,4,1,12267,2025,2025-02,Q1,S1,004,Pendanaan Diragukan,≤19 Tahun
+2,4,2,657736,2025,2025-02,Q1,S1,004,Pendanaan Diragukan,19–34 Tahun
+2,4,3,440165,2025,2025-02,Q1,S1,004,Pendanaan Diragukan,35–54 Tahun
+2,4,4,35319,2025,2025-02,Q1,S1,004,Pendanaan Diragukan,>54 Tahun
+2,5,1,19827,2025,2025-02,Q1,S1,005,Pendanaan Macet,≤19 Tahun
+2,5,2,465296,2025,2025-02,Q1,S1,005,Pendanaan Macet,19–34 Tahun
+2,5,3,259614,2025,2025-02,Q1,S1,005,Pendanaan Macet,35–54 Tahun
+2,5,4,32273,2025,2025-02,Q1,S1,005,Pendanaan Macet,>54 Tahun
+3,1,1,129929,2025,2025-03,Q1,S1,001,Pendanaan Lancar,≤19 Tahun
+3,1,2,10784044,2025,2025-03,Q1,S1,001,Pendanaan Lancar,19–34 Tahun
+3,1,3,6623681,2025,2025-03,Q1,S1,001,Pendanaan Lancar,35–54 Tahun
+3,1,4,625476,2025,2025-03,Q1,S1,001,Pendanaan Lancar,>54 Tahun
+3,2,1,17811,2025,2025-03,Q1,S1,002,Pendanaan Dalam Perhatian Khusus,≤19 Tahun
+3,2,2,1263088,2025,2025-03,Q1,S1,002,Pendanaan Dalam Perhatian Khusus,19–34 Tahun
+3,2,3,798354,2025,2025-03,Q1,S1,002,Pendanaan Dalam Perhatian Khusus,35–54 Tahun
+3,2,4,60620,2025,2025-03,Q1,S1,002,Pendanaan Dalam Perhatian Khusus,>54 Tahun
+3,3,1,13580,2025,2025-03,Q1,S1,003,Pendanaan Kurang Lancar,≤19 Tahun
+3,3,2,804220,2025,2025-03,Q1,S1,003,Pendanaan Kurang Lancar,19–34 Tahun
+3,3,3,532642,2025,2025-03,Q1,S1,003,Pendanaan Kurang Lancar,35–54 Tahun
+3,3,4,43796,2025,2025-03,Q1,S1,003,Pendanaan Kurang Lancar,>54 Tahun
+3,4,1,11971,2025,2025-03,Q1,S1,004,Pendanaan Diragukan,≤19 Tahun
+3,4,2,676068,2025,2025-03,Q1,S1,004,Pendanaan Diragukan,19–34 Tahun
+3,4,3,454686,2025,2025-03,Q1,S1,004,Pendanaan Diragukan,35–54 Tahun
+3,4,4,37533,2025,2025-03,Q1,S1,004,Pendanaan Diragukan,>54 Tahun
+3,5,1,20373,2025,2025-03,Q1,S1,005,Pendanaan Macet,≤19 Tahun
+3,5,2,467844,2025,2025-03,Q1,S1,005,Pendanaan Macet,19–34 Tahun
+3,5,3,264713,2025,2025-03,Q1,S1,005,Pendanaan Macet,35–54 Tahun
+3,5,4,36820,2025,2025-03,Q1,S1,005,Pendanaan Macet,>54 Tahun
+4,1,1,133866,2025,2025-04,Q2,S1,001,Pendanaan Lancar,≤19 Tahun
+4,1,2,11155322,2025,2025-04,Q2,S1,001,Pendanaan Lancar,19–34 Tahun
+4,1,3,6765663,2025,2025-04,Q2,S1,001,Pendanaan Lancar,35–54 Tahun
+4,1,4,624303,2025,2025-04,Q2,S1,001,Pendanaan Lancar,>54 Tahun
+4,2,1,20380,2025,2025-04,Q2,S1,002,Pendanaan Dalam Perhatian Khusus,≤19 Tahun
+4,2,2,1363658,2025,2025-04,Q2,S1,002,Pendanaan Dalam Perhatian Khusus,19–34 Tahun
+4,2,3,852356,2025,2025-04,Q2,S1,002,Pendanaan Dalam Perhatian Khusus,35–54 Tahun
+4,2,4,74791,2025,2025-04,Q2,S1,002,Pendanaan Dalam Perhatian Khusus,>54 Tahun
+4,3,1,11679,2025,2025-04,Q2,S1,003,Pendanaan Kurang Lancar,≤19 Tahun
+4,3,2,702755,2025,2025-04,Q2,S1,003,Pendanaan Kurang Lancar,19–34 Tahun
+4,3,3,476794,2025,2025-04,Q2,S1,003,Pendanaan Kurang Lancar,35–54 Tahun
+4,3,4,38183,2025,2025-04,Q2,S1,003,Pendanaan Kurang Lancar,>54 Tahun
+4,4,1,11045,2025,2025-04,Q2,S1,004,Pendanaan Diragukan,≤19 Tahun
+4,4,2,660798,2025,2025-04,Q2,S1,004,Pendanaan Diragukan,19–34 Tahun
+4,4,3,455926,2025,2025-04,Q2,S1,004,Pendanaan Diragukan,35–54 Tahun
+4,4,4,37063,2025,2025-04,Q2,S1,004,Pendanaan Diragukan,>54 Tahun
+5,5,1,20945,2025,2025-05,Q2,S1,005,Pendanaan Macet,≤19 Tahun
+5,5,2,488354,2025,2025-05,Q2,S1,005,Pendanaan Macet,19–34 Tahun
+5,5,3,274464,2025,2025-05,Q2,S1,005,Pendanaan Macet,35–54 Tahun
+5,5,4,34288,2025,2025-05,Q2,S1,005,Pendanaan Macet,>54 Tahun
+5,1,1,153864,2025,2025-05,Q2,S1,001,Pendanaan Lancar,≤19 Tahun
+5,1,2,11659785,2025,2025-05,Q2,S1,001,Pendanaan Lancar,19–34 Tahun
+5,1,3,6966683,2025,2025-05,Q2,S1,001,Pendanaan Lancar,35–54 Tahun
+5,1,4,666181,2025,2025-05,Q2,S1,001,Pendanaan Lancar,>54 Tahun
+5,2,1,22792,2025,2025-05,Q2,S1,002,Pendanaan Dalam Perhatian Khusus,≤19 Tahun
+5,2,2,1428598,2025,2025-05,Q2,S1,002,Pendanaan Dalam Perhatian Khusus,19–34 Tahun
+5,2,3,874304,2025,2025-05,Q2,S1,002,Pendanaan Dalam Perhatian Khusus,35–54 Tahun
+5,2,4,97457,2025,2025-05,Q2,S1,002,Pendanaan Dalam Perhatian Khusus,>54 Tahun
+5,3,1,14443,2025,2025-05,Q2,S1,003,Pendanaan Kurang Lancar,≤19 Tahun
+5,3,2,766416,2025,2025-05,Q2,S1,003,Pendanaan Kurang Lancar,19–34 Tahun
+5,3,3,501035,2025,2025-05,Q2,S1,003,Pendanaan Kurang Lancar,35–54 Tahun
+5,3,4,53723,2025,2025-05,Q2,S1,003,Pendanaan Kurang Lancar,>54 Tahun
+5,4,1,10197,2025,2025-05,Q2,S1,004,Pendanaan Diragukan,≤19 Tahun
+5,4,2,600774,2025,2025-05,Q2,S1,004,Pendanaan Diragukan,19–34 Tahun
+5,4,3,417615,2025,2025-05,Q2,S1,004,Pendanaan Diragukan,35–54 Tahun
+5,4,4,37451,2025,2025-05,Q2,S1,004,Pendanaan Diragukan,>54 Tahun
+5,5,1,21190,2025,2025-05,Q2,S1,005,Pendanaan Macet,≤19 Tahun
+5,5,2,476981,2025,2025-05,Q2,S1,005,Pendanaan Macet,19–34 Tahun
+5,5,3,273782,2025,2025-05,Q2,S1,005,Pendanaan Macet,35–54 Tahun
+5,5,4,39688,2025,2025-05,Q2,S1,005,Pendanaan Macet,>54 Tahun
+6,1,1,162624,2025,2025-06,Q2,S1,001,Pendanaan Lancar,≤19 Tahun
+6,1,2,11715814,2025,2025-06,Q2,S1,001,Pendanaan Lancar,19–34 Tahun
+6,1,3,6914098,2025,2025-06,Q2,S1,001,Pendanaan Lancar,35–54 Tahun
+6,1,4,665558,2025,2025-06,Q2,S1,001,Pendanaan Lancar,>54 Tahun
+6,2,1,25089,2025,2025-06,Q2,S1,002,Pendanaan Dalam Perhatian Khusus,≤19 Tahun
+6,2,2,1500543,2025,2025-06,Q2,S1,002,Pendanaan Dalam Perhatian Khusus,19–34 Tahun
+6,2,3,860573,2025,2025-06,Q2,S1,002,Pendanaan Dalam Perhatian Khusus,35–54 Tahun
+6,2,4,80971,2025,2025-06,Q2,S1,002,Pendanaan Dalam Perhatian Khusus,>54 Tahun
+6,3,1,14649,2025,2025-06,Q2,S1,003,Pendanaan Kurang Lancar,≤19 Tahun
+6,3,2,795747,2025,2025-06,Q2,S1,003,Pendanaan Kurang Lancar,19–34 Tahun
+6,3,3,512437,2025,2025-06,Q2,S1,003,Pendanaan Kurang Lancar,35–54 Tahun
+6,3,4,53348,2025,2025-06,Q2,S1,003,Pendanaan Kurang Lancar,>54 Tahun
+6,4,1,11054,2025,2025-06,Q2,S1,004,Pendanaan Diragukan,≤19 Tahun
+6,4,2,619436,2025,2025-06,Q2,S1,004,Pendanaan Diragukan,19–34 Tahun
+6,4,3,422610,2025,2025-06,Q2,S1,004,Pendanaan Diragukan,35–54 Tahun
+6,4,4,45456,2025,2025-06,Q2,S1,004,Pendanaan Diragukan,>54 Tahun
+6,5,1,21774,2025,2025-06,Q2,S1,005,Pendanaan Macet,≤19 Tahun
+6,5,2,438683,2025,2025-06,Q2,S1,005,Pendanaan Macet,19–34 Tahun
+6,5,3,251530,2025,2025-06,Q2,S1,005,Pendanaan Macet,35–54 Tahun
+6,5,4,36452,2025,2025-06,Q2,S1,005,Pendanaan Macet,>54 Tahun
+7,1,1,175291,2025,2025-07,Q3,S2,001,Pendanaan Lancar,≤19 Tahun
+7,1,2,11899646,2025,2025-07,Q3,S2,001,Pendanaan Lancar,19–34 Tahun
+7,1,3,7092391,2025,2025-07,Q3,S2,001,Pendanaan Lancar,35–54 Tahun
+7,1,4,657577,2025,2025-07,Q3,S2,001,Pendanaan Lancar,>54 Tahun
+7,2,1,29912,2025,2025-07,Q3,S2,002,Pendanaan Dalam Perhatian Khusus,≤19 Tahun
+7,2,2,1393384,2025,2025-07,Q3,S2,002,Pendanaan Dalam Perhatian Khusus,19–34 Tahun
+7,2,3,793425,2025,2025-07,Q3,S2,002,Pendanaan Dalam Perhatian Khusus,35–54 Tahun
+7,2,4,67909,2025,2025-07,Q3,S2,002,Pendanaan Dalam Perhatian Khusus,>54 Tahun
+7,3,1,19611,2025,2025-07,Q3,S2,003,Pendanaan Kurang Lancar,≤19 Tahun
+7,3,2,881511,2025,2025-07,Q3,S2,003,Pendanaan Kurang Lancar,19–34 Tahun
+7,3,3,541279,2025,2025-07,Q3,S2,003,Pendanaan Kurang Lancar,35–54 Tahun
+7,3,4,45721,2025,2025-07,Q3,S2,003,Pendanaan Kurang Lancar,>54 Tahun
+7,4,1,15251,2025,2025-07,Q3,S2,004,Pendanaan Diragukan,≤19 Tahun
+7,4,2,680356,2025,2025-07,Q3,S2,004,Pendanaan Diragukan,19–34 Tahun
+7,4,3,457317,2025,2025-07,Q3,S2,004,Pendanaan Diragukan,35–54 Tahun
+7,4,4,44951,2025,2025-07,Q3,S2,004,Pendanaan Diragukan,>54 Tahun
+7,5,1,22636,2025,2025-07,Q3,S2,005,Pendanaan Macet,≤19 Tahun
+7,5,2,432743,2025,2025-07,Q3,S2,005,Pendanaan Macet,19–34 Tahun
+7,5,3,250584,2025,2025-07,Q3,S2,005,Pendanaan Macet,35–54 Tahun
+7,5,4,42206,2025,2025-07,Q3,S2,005,Pendanaan Macet,>54 Tahun
+8,1,1,167408,2025,2025-08,Q3,S2,001,Pendanaan Lancar,≤19 Tahun
+8,1,2,11670831,2025,2025-08,Q3,S2,001,Pendanaan Lancar,19–34 Tahun
+8,1,3,7042259,2025,2025-08,Q3,S2,001,Pendanaan Lancar,35–54 Tahun
+8,1,4,664502,2025,2025-08,Q3,S2,001,Pendanaan Lancar,>54 Tahun
+8,2,1,30796,2025,2025-08,Q3,S2,002,Pendanaan Dalam Perhatian Khusus,≤19 Tahun
+8,2,2,1358435,2025,2025-08,Q3,S2,002,Pendanaan Dalam Perhatian Khusus,19–34 Tahun
+8,2,3,808426,2025,2025-08,Q3,S2,002,Pendanaan Dalam Perhatian Khusus,35–54 Tahun
+8,2,4,68106,2025,2025-08,Q3,S2,002,Pendanaan Dalam Perhatian Khusus,>54 Tahun
+8,3,1,20808,2025,2025-08,Q3,S2,003,Pendanaan Kurang Lancar,≤19 Tahun
+8,3,2,926030,2025,2025-08,Q3,S2,003,Pendanaan Kurang Lancar,19–34 Tahun
+8,3,3,555169,2025,2025-08,Q3,S2,003,Pendanaan Kurang Lancar,35–54 Tahun
+8,3,4,46383,2025,2025-08,Q3,S2,003,Pendanaan Kurang Lancar,>54 Tahun
+8,4,1,15592,2025,2025-08,Q3,S2,004,Pendanaan Diragukan,≤19 Tahun
+8,4,2,778946,2025,2025-08,Q3,S2,004,Pendanaan Diragukan,19–34 Tahun
+8,4,3,487166,2025,2025-08,Q3,S2,004,Pendanaan Diragukan,35–54 Tahun
+8,4,4,41688,2025,2025-08,Q3,S2,004,Pendanaan Diragukan,>54 Tahun
+8,5,1,22694,2025,2025-08,Q3,S2,005,Pendanaan Macet,≤19 Tahun
+8,5,2,434396,2025,2025-08,Q3,S2,005,Pendanaan Macet,19–34 Tahun
+8,5,3,260069,2025,2025-08,Q3,S2,005,Pendanaan Macet,35–54 Tahun
+8,5,4,39379,2025,2025-08,Q3,S2,005,Pendanaan Macet,>54 Tahun
+9,1,1,166827,2025,2025-09,Q3,S2,001,Pendanaan Lancar,≤19 Tahun
+9,1,2,11718327,2025,2025-09,Q3,S2,001,Pendanaan Lancar,19–34 Tahun
+9,1,3,7068779,2025,2025-09,Q3,S2,001,Pendanaan Lancar,35–54 Tahun
+9,1,4,663716,2025,2025-09,Q3,S2,001,Pendanaan Lancar,>54 Tahun
+9,2,1,31857,2025,2025-09,Q3,S2,002,Pendanaan Dalam Perhatian Khusus,≤19 Tahun
+9,2,2,1401470,2025,2025-09,Q3,S2,002,Pendanaan Dalam Perhatian Khusus,19–34 Tahun
+9,2,3,830423,2025,2025-09,Q3,S2,002,Pendanaan Dalam Perhatian Khusus,35–54 Tahun
+9,2,4,69133,2025,2025-09,Q3,S2,002,Pendanaan Dalam Perhatian Khusus,>54 Tahun
+9,3,1,22646,2025,2025-09,Q3,S2,003,Pendanaan Kurang Lancar,≤19 Tahun
+9,3,2,967066,2025,2025-09,Q3,S2,003,Pendanaan Kurang Lancar,19–34 Tahun
+9,3,3,585649,2025,2025-09,Q3,S2,003,Pendanaan Kurang Lancar,35–54 Tahun
+9,3,4,47745,2025,2025-09,Q3,S2,003,Pendanaan Kurang Lancar,>54 Tahun
+9,4,1,17240,2025,2025-09,Q3,S2,004,Pendanaan Diragukan,≤19 Tahun
+9,4,2,739449,2025,2025-09,Q3,S2,004,Pendanaan Diragukan,19–34 Tahun
+9,4,3,466218,2025,2025-09,Q3,S2,004,Pendanaan Diragukan,35–54 Tahun
+9,4,4,40367,2025,2025-09,Q3,S2,004,Pendanaan Diragukan,>54 Tahun
+9,5,1,22886,2025,2025-09,Q3,S2,005,Pendanaan Macet,≤19 Tahun
+9,5,2,454981,2025,2025-09,Q3,S2,005,Pendanaan Macet,19–34 Tahun
+9,5,3,261607,2025,2025-09,Q3,S2,005,Pendanaan Macet,35–54 Tahun
+9,5,4,37089,2025,2025-09,Q3,S2,005,Pendanaan Macet,>54 Tahun
+10,1,1,152023,2025,2025-10,Q4,S2,001,Pendanaan Lancar,≤19 Tahun
+10,1,2,11956135,2025,2025-10,Q4,S2,001,Pendanaan Lancar,19–34 Tahun
+10,1,3,7299924,2025,2025-10,Q4,S2,001,Pendanaan Lancar,35–54 Tahun
+10,1,4,676346,2025,2025-10,Q4,S2,001,Pendanaan Lancar,>54 Tahun
+10,2,1,25903,2025,2025-10,Q4,S2,002,Pendanaan Dalam Perhatian Khusus,≤19 Tahun
+10,2,2,1281898,2025,2025-10,Q4,S2,002,Pendanaan Dalam Perhatian Khusus,19–34 Tahun
+10,2,3,774850,2025,2025-10,Q4,S2,002,Pendanaan Dalam Perhatian Khusus,35–54 Tahun
+10,2,4,68240,2025,2025-10,Q4,S2,002,Pendanaan Dalam Perhatian Khusus,>54 Tahun
+10,3,1,19676,2025,2025-10,Q4,S2,003,Pendanaan Kurang Lancar,≤19 Tahun
+10,3,2,987638,2025,2025-10,Q4,S2,003,Pendanaan Kurang Lancar,19–34 Tahun
+10,3,3,603433,2025,2025-10,Q4,S2,003,Pendanaan Kurang Lancar,35–54 Tahun
+10,3,4,48819,2025,2025-10,Q4,S2,003,Pendanaan Kurang Lancar,>54 Tahun
+10,4,1,14882,2025,2025-10,Q4,S2,004,Pendanaan Diragukan,≤19 Tahun
+10,4,2,753988,2025,2025-10,Q4,S2,004,Pendanaan Diragukan,19–34 Tahun
+10,4,3,477959,2025,2025-10,Q4,S2,004,Pendanaan Diragukan,35–54 Tahun
+10,4,4,39824,2025,2025-10,Q4,S2,004,Pendanaan Diragukan,>54 Tahun
+10,5,1,2816,2025,2025-10,Q4,S2,005,Pendanaan Macet,≤19 Tahun
+10,5,2,293210,2025,2025-10,Q4,S2,005,Pendanaan Macet,19–34 Tahun
+10,5,3,186251,2025,2025-10,Q4,S2,005,Pendanaan Macet,35–54 Tahun
+10,5,4,32223,2025,2025-10,Q4,S2,005,Pendanaan Macet,>54 Tahun
+11,1,1,164712,2025,2025-11,Q4,S2,001,Pendanaan Lancar,≤19 Tahun
+11,1,2,12092319,2025,2025-11,Q4,S2,001,Pendanaan Lancar,19–34 Tahun
+11,1,3,7335225,2025,2025-11,Q4,S2,001,Pendanaan Lancar,35–54 Tahun
+11,1,4,675477,2025,2025-11,Q4,S2,001,Pendanaan Lancar,>54 Tahun
+11,2,1,28651,2025,2025-11,Q4,S2,002,Pendanaan Dalam Perhatian Khusus,≤19 Tahun
+11,2,2,1377928,2025,2025-11,Q4,S2,002,Pendanaan Dalam Perhatian Khusus,19–34 Tahun
+11,2,3,821326,2025,2025-11,Q4,S2,002,Pendanaan Dalam Perhatian Khusus,35–54 Tahun
+11,2,4,68062,2025,2025-11,Q4,S2,002,Pendanaan Dalam Perhatian Khusus,>54 Tahun
+11,3,1,17591,2025,2025-11,Q4,S2,003,Pendanaan Kurang Lancar,≤19 Tahun
+11,3,2,893774,2025,2025-11,Q4,S2,003,Pendanaan Kurang Lancar,19–34 Tahun
+11,3,3,559157,2025,2025-11,Q4,S2,003,Pendanaan Kurang Lancar,35–54 Tahun
+11,3,4,49495,2025,2025-11,Q4,S2,003,Pendanaan Kurang Lancar,>54 Tahun
+11,4,1,15070,2025,2025-11,Q4,S2,004,Pendanaan Diragukan,≤19 Tahun
+11,4,2,770452,2025,2025-11,Q4,S2,004,Pendanaan Diragukan,19–34 Tahun
+11,4,3,493496,2025,2025-11,Q4,S2,004,Pendanaan Diragukan,35–54 Tahun
+11,4,4,40957,2025,2025-11,Q4,S2,004,Pendanaan Diragukan,>54 Tahun
+11,5,1,3071,2025,2025-11,Q4,S2,005,Pendanaan Macet,≤19 Tahun
+11,5,2,317573,2025,2025-11,Q4,S2,005,Pendanaan Macet,19–34 Tahun
+11,5,3,201466,2025,2025-11,Q4,S2,005,Pendanaan Macet,35–54 Tahun
+11,5,4,31981,2025,2025-11,Q4,S2,005,Pendanaan Macet,>54 Tahun
+12,1,1,153707,2025,2025-12,Q4,S2,001,Pendanaan Lancar,≤19 Tahun
+12,1,2,12311893,2025,2025-12,Q4,S2,001,Pendanaan Lancar,19–34 Tahun
+12,1,3,7428378,2025,2025-12,Q4,S2,001,Pendanaan Lancar,35–54 Tahun
+12,1,4,678946,2025,2025-12,Q4,S2,001,Pendanaan Lancar,>54 Tahun
+12,2,1,22981,2025,2025-12,Q4,S2,002,Pendanaan Dalam Perhatian Khusus,≤19 Tahun
+12,2,2,1330220,2025,2025-12,Q4,S2,002,Pendanaan Dalam Perhatian Khusus,19–34 Tahun
+12,2,3,801005,2025,2025-12,Q4,S2,002,Pendanaan Dalam Perhatian Khusus,35–54 Tahun
+12,2,4,70425,2025,2025-12,Q4,S2,002,Pendanaan Dalam Perhatian Khusus,>54 Tahun
+12,3,1,16909,2025,2025-12,Q4,S2,003,Pendanaan Kurang Lancar,≤19 Tahun
+12,3,2,917875,2025,2025-12,Q4,S2,003,Pendanaan Kurang Lancar,19–34 Tahun
+12,3,3,559354,2025,2025-12,Q4,S2,003,Pendanaan Kurang Lancar,35–54 Tahun
+12,3,4,46757,2025,2025-12,Q4,S2,003,Pendanaan Kurang Lancar,>54 Tahun
+12,4,1,12411,2025,2025-12,Q4,S2,004,Pendanaan Diragukan,≤19 Tahun
+12,4,2,690236,2025,2025-12,Q4,S2,004,Pendanaan Diragukan,19–34 Tahun
+12,4,3,448019,2025,2025-12,Q4,S2,004,Pendanaan Diragukan,35–54 Tahun
+12,4,4,40458,2025,2025-12,Q4,S2,004,Pendanaan Diragukan,>54 Tahun
+12,5,1,3265,2025,2025-12,Q4,S2,005,Pendanaan Macet,≤19 Tahun
+12,5,2,324862,2025,2025-12,Q4,S2,005,Pendanaan Macet,19–34 Tahun
+12,5,3,204043,2025,2025-12,Q4,S2,005,Pendanaan Macet,35–54 Tahun
+12,5,4,30035,2025,2025-12,Q4,S2,005,Pendanaan Macet,>54 Tahun

@@ -1,0 +1,25 @@
+id_waktu,id_jenis_industri,jumlah_outstanding,tahun,bulan,kuartal,semester,nama_jenis_industri
+5,1,25075028,2025,2025-05,Q2,S1,Perseorangan
+5,2,3889,2025,2025-05,Q2,S1,Badan Usaha
+6,1,25132990,2025,2025-06,Q2,S1,Perseorangan
+6,2,3718,2025,2025-06,Q2,S1,Badan Usaha
+7,1,25543584,2025,2025-07,Q3,S2,Perseorangan
+7,2,3755,2025,2025-07,Q3,S2,Badan Usaha
+8,1,25440509,2025,2025-08,Q3,S2,Perseorangan
+8,2,3681,2025,2025-08,Q3,S2,Badan Usaha
+9,1,25613317,2025,2025-09,Q3,S2,Perseorangan
+9,2,3677,2025,2025-09,Q3,S2,Badan Usaha
+10,1,25704609,2025,2025-10,Q4,S2,Perseorangan
+10,2,5213,2025,2025-10,Q4,S2,Badan Usaha
+11,1,25956682,2025,2025-11,Q4,S2,Perseorangan
+11,2,5136,2025,2025-11,Q4,S2,Badan Usaha
+12,1,26091696,2025,2025-12,Q4,S2,Perseorangan
+12,2,3404,2025,2025-12,Q4,S2,Badan Usaha
+1,1,23143590,2025,2025-01,Q1,S1,Perseorangan
+1,2,4013,2025,2025-01,Q1,S1,Badan Usaha
+2,1,23540682,2025,2025-02,Q1,S1,Perseorangan
+2,2,3990,2025,2025-02,Q1,S1,Badan Usaha
+3,1,23665211,2025,2025-03,Q1,S1,Perseorangan
+3,2,3881,2025,2025-03,Q1,S1,Badan Usaha
+4,1,24200375,2025,2025-04,Q2,S1,Perseorangan
+4,2,3878,2025,2025-04,Q2,S1,Badan Usaha

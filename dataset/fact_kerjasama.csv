@@ -1,0 +1,25 @@
+id_waktu,id_kerjasama,jumlah_rekening,tahun,bulan,kuartal,semester,nama_kerjasama
+1,1,101,2025,2025-01,Q1,S1,Kerjasama Program Pemerintah
+1,2,200,2025,2025-01,Q1,S1,Kerjasama Lembaga Jasa Keuangan
+2,1,101,2025,2025-02,Q1,S1,Kerjasama Program Pemerintah
+2,2,208,2025,2025-02,Q1,S1,Kerjasama Lembaga Jasa Keuangan
+3,1,101,2025,2025-03,Q1,S1,Kerjasama Program Pemerintah
+3,2,194,2025,2025-03,Q1,S1,Kerjasama Lembaga Jasa Keuangan
+4,1,102,2025,2025-04,Q2,S1,Kerjasama Program Pemerintah
+4,2,189,2025,2025-04,Q2,S1,Kerjasama Lembaga Jasa Keuangan
+5,1,101,2025,2025-05,Q2,S1,Kerjasama Program Pemerintah
+5,2,191,2025,2025-05,Q2,S1,Kerjasama Lembaga Jasa Keuangan
+6,1,101,2025,2025-06,Q2,S1,Kerjasama Program Pemerintah
+6,2,186,2025,2025-06,Q2,S1,Kerjasama Lembaga Jasa Keuangan
+7,1,102,2025,2025-07,Q3,S2,Kerjasama Program Pemerintah
+7,2,185,2025,2025-07,Q3,S2,Kerjasama Lembaga Jasa Keuangan
+8,1,102,2025,2025-08,Q3,S2,Kerjasama Program Pemerintah
+8,2,188,2025,2025-08,Q3,S2,Kerjasama Lembaga Jasa Keuangan
+9,1,101,2025,2025-09,Q3,S2,Kerjasama Program Pemerintah
+9,2,187,2025,2025-09,Q3,S2,Kerjasama Lembaga Jasa Keuangan
+10,1,101,2025,2025-10,Q4,S2,Kerjasama Program Pemerintah
+10,2,190,2025,2025-10,Q4,S2,Kerjasama Lembaga Jasa Keuangan
+11,1,101,2025,2025-11,Q4,S2,Kerjasama Program Pemerintah
+11,2,190,2025,2025-11,Q4,S2,Kerjasama Lembaga Jasa Keuangan
+12,1,101,2025,2025-12,Q4,S2,Kerjasama Program Pemerintah
+12,2,191,2025,2025-12,Q4,S2,Kerjasama Lembaga Jasa Keuangan

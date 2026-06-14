@@ -1,0 +1,6 @@
+id_kualitas,kode_kualitas,nama_kualitas
+1,001,Pendanaan Lancar
+2,002,Pendanaan Dalam Perhatian Khusus
+3,003,Pendanaan Kurang Lancar
+4,004,Pendanaan Diragukan
+5,005,Pendanaan Macet

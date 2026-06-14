@@ -17,7 +17,7 @@ import plotly.graph_objects as go
 
 # Pastikan folder induk masuk ke sys.path untuk mengimpor utils.py
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-from utils import load_all_data_v2, render_sidebar, apply_filters, apply_custom_css, render_kpi_card
+from utils import load_all_data_v2, render_sidebar, apply_filters, apply_custom_css, render_kpi_card, init_session_state
 
 # ─── Konfigurasi Halaman ───────────────────────────────────────────────────────
 st.set_page_config(
@@ -75,6 +75,7 @@ PROVINCE_COORDS = {
 # ─── Muat Data ────────────────────────────────────────────────────────────────
 try:
     data = load_all_data_v2()
+    init_session_state(data)
 except Exception as e:
     st.error(f"Gagal memuat data: {e}")
     st.stop()
@@ -85,74 +86,27 @@ render_sidebar(data)
 # Terapkan filter ke data TWP90
 df_twp90_filtered = apply_filters(data["fact_twp90"])
 
+# Tim & Project Info Breadcrumb
+st.markdown("""
+    <div style="background-color: #f1f5f9; padding: 10px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 0.8rem; color: #475569; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+        <div><b>Tugas Besar BI (Milestone 3):</b> Olivia Delisa | Naila Khaira Ahmad | Nabila Nurfatihatul Laila</div>
+        <div style="font-weight: 600; color: #0284c7;">Dosen: Ullya Mega Wahyuni, M.Kom</div>
+    </div>
+""", unsafe_allow_html=True)
+
 # ─── Header Halaman ───────────────────────────────────────────────────────────
 st.markdown("""
     <div style="margin-bottom: 25px;">
-        <h1 style="color: #1e3a5f; font-weight: 800; margin-bottom: 5px;">Prediksi dan Klasterisasi Risiko</h1>
-        <p style="color: #64748b; font-size: 1.05rem; margin-top: 0;">
+        <h1 style="color: #0f172a; font-weight: 850; margin-bottom: 5px; letter-spacing: -0.02em;">Prediksi dan Klasterisasi Risiko</h1>
+        <p style="color: #64748b; font-size: 1.05rem; margin-top: 0; font-weight: 500;">
             Pemodelan prediktif tren kredit nasional, pengelompokan wilayah berdasarkan indikator risiko, dan visualisasi pemetaan geografis Indonesia.
         </p>
     </div>
 """, unsafe_allow_html=True)
 
 # ─── PETA SEBARAN GEOGRAFIS INDONESIA ──────────────────────────────────────────
-st.markdown('<div class="section-title">Peta Risiko Kredit Geografis Indonesia</div>', unsafe_allow_html=True)
-
-if not df_twp90_filtered.empty:
-    # Agregasi data TWP90 per wilayah untuk pemetaan
-    map_df = df_twp90_filtered.groupby("nama_wilayah")["twp90"].mean().reset_index()
-    
-    # Tambahkan koordinat
-    map_df["latitude"] = map_df["nama_wilayah"].map(lambda x: PROVINCE_COORDS.get(x, (0, 0))[0])
-    map_df["longitude"] = map_df["nama_wilayah"].map(lambda x: PROVINCE_COORDS.get(x, (0, 0))[1])
-    
-    # Filter out data yang tidak memiliki koordinat valid (0, 0)
-    map_df = map_df[(map_df["latitude"] != 0) | (map_df["longitude"] != 0)]
-    
-    if not map_df.empty:
-        # Plot bubble map menggunakan scatter_geo
-        fig_map = px.scatter_geo(
-            map_df,
-            lat="latitude",
-            lon="longitude",
-            color="twp90",
-            size="twp90",
-            hover_name="nama_wilayah",
-            color_continuous_scale=["#10b981", "#fbbf24", "#ef4444"],
-            labels={"twp90": "Rerata TWP90 (%)"},
-            title="Peta Distribusi Tingkat Kerawanan TWP90 per Wilayah"
-        )
-        
-        # Konfigurasi agar berfokus ke Indonesia
-        fig_map.update_geos(
-            scope="asia",
-            lonaxis_range=[95.0, 141.0],  # Batas longitude Indonesia
-            lataxis_range=[-11.0, 6.0],   # Batas latitude Indonesia
-            showcountries=True,
-            showland=True,
-            landcolor="#f8fafc",
-            showocean=True,
-            oceancolor="#e0f2fe",
-            showlakes=True,
-            lakecolor="#e0f2fe"
-        )
-        
-        fig_map.update_layout(
-            template="plotly_white",
-            height=450,
-            margin=dict(l=10, r=10, t=40, b=10)
-        )
-        st.plotly_chart(fig_map, use_container_width=True)
-    else:
-        st.warning("Data koordinat provinsi tidak ditemukan.")
-else:
-    st.info("Pilih bulan di sidebar untuk memuat peta.")
-
-# ─── PREDIKSI TREN KREDIT (FORECASTING) ────────────────────────────────────────
-st.markdown('<div class="section-title">Prediksi Tren Outstanding & Risiko TWP90 Nasional</div>', unsafe_allow_html=True)
-col_l, col_r = st.columns(2)
-
-# Ambil data historis lengkap tanpa filter agar prediksi tren jangka panjang lebih valid
+# ─── PRE-CALCULATIONS (FORECASTING & CLUSTERING) FOR INSIGHTS ──────────────────
+# 1. Forecasting Calculations
 hist_industri = data["fact_industri"].groupby("bulan")["jumlah_outstanding"].sum().reset_index().sort_values("bulan")
 hist_twp = data["fact_twp90"].groupby("bulan")["twp90"].mean().reset_index().sort_values("bulan")
 
@@ -192,18 +146,162 @@ def generate_forecast(df, val_col):
     
     return past_df, pred_df, next_bulan, pred_val
 
+if not hist_industri.empty:
+    past_out, pred_out, next_b, val_pred = generate_forecast(hist_industri, "jumlah_outstanding")
+    out_trend_dir = "MENINGKAT 📈" if (val_pred > past_out['Nilai'].iloc[-1]) else "MENURUN 📉"
+else:
+    val_pred, next_b, out_trend_dir = 0, "-", "-"
+
+if not hist_twp.empty:
+    past_twp, pred_twp, next_b_twp, val_pred_twp = generate_forecast(hist_twp, "twp90")
+    twp_trend_dir = "MENINGKAT ⚠️" if (val_pred_twp > past_twp['Nilai'].iloc[-1]) else "MENURUN ✅"
+else:
+    val_pred_twp, next_b_twp, twp_trend_dir = 0, "-", "-"
+
+# 2. Clustering Calculations
+def run_custom_kmeans(df, features, k=3):
+    X = df[features].values.copy()
+    mean = np.mean(X, axis=0)
+    std = np.std(X, axis=0)
+    std[std == 0] = 1.0
+    X_scaled = (X - mean) / std
+    
+    np.random.seed(42)
+    n_samples = X_scaled.shape[0]
+    
+    if n_samples < k:
+        k = n_samples
+        
+    indices = np.random.choice(n_samples, k, replace=False)
+    centroids = X_scaled[indices]
+    
+    labels = np.zeros(n_samples)
+    for _ in range(100):
+        dists = np.linalg.norm(X_scaled[:, np.newaxis] - centroids, axis=2)
+        new_labels = np.argmin(dists, axis=1)
+        
+        new_centroids = np.zeros_like(centroids)
+        for i in range(k):
+            members = X_scaled[new_labels == i]
+            if len(members) > 0:
+                new_centroids[i] = np.mean(members, axis=0)
+            else:
+                new_centroids[i] = centroids[i]
+                
+        if np.allclose(centroids, new_centroids):
+            labels = new_labels
+            break
+        centroids = new_centroids
+        labels = new_labels
+        
+    return labels
+
+high_risk_provs = []
+med_risk_provs = []
+low_risk_provs = []
+
+if not df_twp90_filtered.empty:
+    clust_df = df_twp90_filtered.groupby("nama_wilayah").agg(
+        avg_twp=("twp90", "mean"),
+        std_twp=("twp90", "std")
+    ).reset_index().fillna(0)
+    
+    if len(clust_df) >= 3:
+        clust_df["cluster_id"] = run_custom_kmeans(clust_df, ["avg_twp", "std_twp"], k=3)
+        cluster_means = clust_df.groupby("cluster_id")["avg_twp"].mean().sort_values().index.tolist()
+        cluster_labels = {
+            cluster_means[0]: "Kerawanan Rendah",
+            cluster_means[1]: "Kerawanan Sedang",
+            cluster_means[2]: "Kerawanan Tinggi"
+        }
+        clust_df["Kategori Kerawanan"] = clust_df["cluster_id"].map(cluster_labels)
+        high_risk_provs = clust_df[clust_df["Kategori Kerawanan"] == "Kerawanan Tinggi"]["nama_wilayah"].tolist()
+        med_risk_provs = clust_df[clust_df["Kategori Kerawanan"] == "Kerawanan Sedang"]["nama_wilayah"].tolist()
+        low_risk_provs = clust_df[clust_df["Kategori Kerawanan"] == "Kerawanan Rendah"]["nama_wilayah"].tolist()
+
+# ─── PETA SEBARAN GEOGRAFIS INDONESIA ──────────────────────────────────────────
+st.markdown('<div class="section-title">Peta Risiko Kredit Geografis Indonesia</div>', unsafe_allow_html=True)
+
+if not df_twp90_filtered.empty:
+    map_df = df_twp90_filtered.groupby("nama_wilayah")["twp90"].mean().reset_index()
+    map_df["latitude"] = map_df["nama_wilayah"].map(lambda x: PROVINCE_COORDS.get(x, (0, 0))[0])
+    map_df["longitude"] = map_df["nama_wilayah"].map(lambda x: PROVINCE_COORDS.get(x, (0, 0))[1])
+    map_df = map_df[(map_df["latitude"] != 0) | (map_df["longitude"] != 0)]
+    
+    if not map_df.empty:
+        fig_map = px.scatter_geo(
+            map_df,
+            lat="latitude",
+            lon="longitude",
+            color="twp90",
+            size="twp90",
+            hover_name="nama_wilayah",
+            color_continuous_scale=["#10b981", "#fbbf24", "#ef4444"],
+            labels={"twp90": "Rerata TWP90 (%)"},
+            title="Peta Distribusi Tingkat Kerawanan TWP90 per Wilayah"
+        )
+        fig_map.update_geos(
+            scope="asia",
+            lonaxis_range=[95.0, 141.0],
+            lataxis_range=[-11.0, 6.0],
+            showcountries=True,
+            showland=True,
+            landcolor="#f8fafc",
+            showocean=True,
+            oceancolor="#e0f2fe",
+            showlakes=True,
+            lakecolor="#e0f2fe"
+        )
+        fig_map.update_layout(
+            template="plotly_white",
+            height=450,
+            margin=dict(l=10, r=10, t=40, b=10),
+            title_font=dict(size=14, color="#0f172a", family="sans-serif", weight="bold")
+        )
+        st.plotly_chart(fig_map, use_container_width=True)
+    else:
+        st.warning("Data koordinat provinsi tidak ditemukan.")
+else:
+    st.info("Pilih periode di sidebar untuk memuat peta.")
+
+# ─── Panel Insight Bisnis Dinamis ──────────────────────────────────────────────
+latest_month = df_twp90_filtered["bulan"].max() if not df_twp90_filtered.empty else None
+
+if not latest_month:
+    insight_html = "<li>Data untuk periode terpilih belum tersedia. Silakan periksa filter Anda.</li>"
+else:
+    list_high_provs = ", ".join(high_risk_provs) if high_risk_provs else "Tidak ada"
+    insight_html = f"""
+    <li><b>Proyeksi Tren Outstanding Pembiayaan:</b> Berdasarkan tren historis, total outstanding bulan depan diproyeksikan akan <b>{out_trend_dir}</b> menjadi sekitar <b>Rp {val_pred/1_000_000:,.2f} T</b> (posisi terakhir Rp {hist_industri['jumlah_outstanding'].iloc[-1]/1_000_000:,.2f} T).</li>
+    <li><b>Proyeksi Tren Risiko Kredit:</b> Proyeksi rata-rata TWP90 nasional untuk bulan depan diperkirakan akan <b>{twp_trend_dir}</b> di angka <b>{val_pred_twp:.2f}%</b>. Hal ini menunjukkan indikasi stabilitas yang patut dipantau agar tetap di bawah batas aman OJK (5.0%).</li>
+    <li><b>Hasil Klaster Risiko Wilayah:</b> Dari analisis pengelompokan wilayah, terdapat <b>{len(high_risk_provs)} provinsi</b> yang digolongkan dalam <b>Klaster Kerawanan Tinggi</b> (yaitu: {list_high_provs}). Provinsi-provinsi ini memiliki rata-rata TWP90 tinggi disertai volatilitas bulanan yang fluktuatif, sehingga memerlukan evaluasi penyaluran limit dana baru.</li>
+    """
+
+st.markdown(f"""
+    <div class="insight-card">
+        <div class="insight-header">
+            <span>\U0001F4A1</span> <b>Analisis Prediktif & Hasil Klasterisasi Wilayah ({st.session_state.get("filter_type", "Bulanan")})</b>
+        </div>
+        <div class="insight-body">
+            <ul>
+                {insight_html}
+            </ul>
+        </div>
+    </div>
+""", unsafe_allow_html=True)
+
+# ─── PREDIKSI TREN KREDIT (FORECASTING) ────────────────────────────────────────
+st.markdown('<div class="section-title">Prediksi Tren Outstanding & Risiko TWP90 Nasional</div>', unsafe_allow_html=True)
+col_l, col_r = st.columns(2)
+
 with col_l:
     if not hist_industri.empty:
-        past_out, pred_out, next_b, val_pred = generate_forecast(hist_industri, "jumlah_outstanding")
-        
-        # Tampilkan card info prediksi
         st.metric(
             label=f"Proyeksi Outstanding Bulan Depan ({next_b})",
             value=f"Rp {val_pred/1_000_000:,.2f} T",
             delta=f"{(val_pred - past_out['Nilai'].iloc[-1])/1_000_000:,.2f} T (Tren Linear)"
         )
         
-        # Plot diagram
         fig_pred_out = go.Figure()
         fig_pred_out.add_trace(go.Scatter(
             x=past_out["Bulan"],
@@ -219,7 +317,7 @@ with col_l:
             y=connect_df["Nilai"],
             mode="lines+markers",
             name="Prediksi",
-            line=dict(color="#d97706", width=3, dash="dash")
+            line=dict(color="#38bdf8", width=3, dash="dash")
         ))
         
         fig_pred_out.update_layout(
@@ -228,15 +326,15 @@ with col_l:
             xaxis_title="Periode",
             yaxis_title="Outstanding (Rp Juta)",
             height=300,
-            margin=dict(l=40, r=40, t=50, b=40)
+            margin=dict(l=40, r=40, t=50, b=40),
+            title_font=dict(size=13, color="#0f172a", family="sans-serif", weight="bold"),
+            xaxis=dict(showgrid=True, gridcolor="#f1f5f9"),
+            yaxis=dict(showgrid=True, gridcolor="#f1f5f9", tickformat=",.0f")
         )
         st.plotly_chart(fig_pred_out, use_container_width=True)
 
 with col_r:
     if not hist_twp.empty:
-        past_twp, pred_twp, next_b_twp, val_pred_twp = generate_forecast(hist_twp, "twp90")
-        
-        # Tampilkan card info prediksi
         st.metric(
             label=f"Proyeksi Rerata TWP90 Bulan Depan ({next_b_twp})",
             value=f"{val_pred_twp:.2f}%",
@@ -244,7 +342,6 @@ with col_r:
             delta_color="inverse"
         )
         
-        # Plot diagram
         fig_pred_twp = go.Figure()
         fig_pred_twp.add_trace(go.Scatter(
             x=past_twp["Bulan"],
@@ -260,10 +357,9 @@ with col_r:
             y=connect_df_twp["Nilai"],
             mode="lines+markers",
             name="Prediksi",
-            line=dict(color="#d97706", width=3, dash="dash")
+            line=dict(color="#38bdf8", width=3, dash="dash")
         ))
         
-        # Garis OJK 5%
         fig_pred_twp.add_hline(
             y=5.0,
             line_dash="dot",
@@ -278,7 +374,10 @@ with col_r:
             xaxis_title="Periode",
             yaxis_title="TWP90 (%)",
             height=300,
-            margin=dict(l=40, r=40, t=50, b=40)
+            margin=dict(l=40, r=40, t=50, b=40),
+            title_font=dict(size=13, color="#0f172a", family="sans-serif", weight="bold"),
+            xaxis=dict(showgrid=True, gridcolor="#f1f5f9"),
+            yaxis=dict(showgrid=True, gridcolor="#f1f5f9")
         )
         st.plotly_chart(fig_pred_twp, use_container_width=True)
 
@@ -287,76 +386,7 @@ st.markdown('<div class="section-title">Klasterisasi Risiko Wilayah Provinsi</di
 st.write("Mengelompokkan provinsi di Indonesia menjadi 3 tingkat kerawanan berdasarkan **Rata-rata Tingkat TWP90** dan **Volatilitas Risiko** (Standard Deviasi) sepanjang tahun berjalan.")
 
 if not df_twp90_filtered.empty:
-    # Agregasi untuk clustering
-    clust_df = df_twp90_filtered.groupby("nama_wilayah").agg(
-        avg_twp=("twp90", "mean"),
-        std_twp=("twp90", "std")
-    ).reset_index()
-    
-    # Isi NaN std dengan 0 (untuk wilayah yang datanya sedikit)
-    clust_df = clust_df.fillna(0)
-    
-    # Definisikan algoritma KMeans kustom
-    def run_custom_kmeans(df, features, k=3):
-        # Ambil numpy array
-        X = df[features].values.copy()
-        
-        # Standardisasi (Z-score)
-        mean = np.mean(X, axis=0)
-        std = np.std(X, axis=0)
-        std[std == 0] = 1.0
-        X_scaled = (X - mean) / std
-        
-        # Seed untuk konsistensi
-        np.random.seed(42)
-        n_samples = X_scaled.shape[0]
-        
-        if n_samples < k:
-            k = n_samples
-            
-        # Pilih centroid awal secara acak dari sampel
-        indices = np.random.choice(n_samples, k, replace=False)
-        centroids = X_scaled[indices]
-        
-        labels = np.zeros(n_samples)
-        for _ in range(100):
-            # Jarak Euclidean ke setiap centroid
-            dists = np.linalg.norm(X_scaled[:, np.newaxis] - centroids, axis=2)
-            new_labels = np.argmin(dists, axis=1)
-            
-            # Hitung ulang centroid
-            new_centroids = np.zeros_like(centroids)
-            for i in range(k):
-                members = X_scaled[new_labels == i]
-                if len(members) > 0:
-                    new_centroids[i] = np.mean(members, axis=0)
-                else:
-                    new_centroids[i] = centroids[i]
-                    
-            if np.allclose(centroids, new_centroids):
-                labels = new_labels
-                break
-            centroids = new_centroids
-            labels = new_labels
-            
-        return labels
-
-    # Jalankan clustering jika data cukup
     if len(clust_df) >= 3:
-        clust_df["cluster_id"] = run_custom_kmeans(clust_df, ["avg_twp", "std_twp"], k=3)
-        
-        # Untuk memberikan penamaan klaster yang logis, kita urutkan klaster berdasarkan avg_twp rata-rata klaster tersebut
-        cluster_means = clust_df.groupby("cluster_id")["avg_twp"].mean().sort_values().index.tolist()
-        
-        # Map cluster_id ke label interpretatif
-        cluster_labels = {
-            cluster_means[0]: "Kerawanan Rendah",
-            cluster_means[1]: "Kerawanan Sedang",
-            cluster_means[2]: "Kerawanan Tinggi"
-        }
-        clust_df["Kategori Kerawanan"] = clust_df["cluster_id"].map(cluster_labels)
-        
-        # Visualisasi scatter plot hasil klasterisasi
         color_map_clust = {
             "Kerawanan Rendah": "#10b981",
             "Kerawanan Sedang": "#f59e0b",
@@ -378,14 +408,15 @@ if not df_twp90_filtered.empty:
             template="plotly_white",
             height=360,
             margin=dict(l=40, r=40, t=50, b=40),
-            legend=dict(orientation="h", y=1.1)
+            legend=dict(orientation="h", y=1.1),
+            title_font=dict(size=14, color="#0f172a", family="sans-serif", weight="bold"),
+            xaxis=dict(showgrid=True, gridcolor="#f1f5f9"),
+            yaxis=dict(showgrid=True, gridcolor="#f1f5f9")
         )
         st.plotly_chart(fig_scatter, use_container_width=True)
         
-        # Tampilkan tabel rangkuman
         st.markdown("#### Detail Sebaran Klaster Provinsi")
         
-        # Pisahkan kolom untuk tampilan tabel
         col_t1, col_t2, col_t3 = st.columns(3)
         
         for idx, cat_name in enumerate(["Kerawanan Tinggi", "Kerawanan Sedang", "Kerawanan Rendah"]):
@@ -399,7 +430,7 @@ if not df_twp90_filtered.empty:
     else:
         st.info("Data wilayah tidak mencukupi untuk melakukan analisis klaster.")
 else:
-    st.info("Pilih bulan di sidebar.")
+    st.info("Pilih periode di sidebar.")
 
 # ─── Footer ────────────────────────────────────────────────────────────────────
 st.markdown("""

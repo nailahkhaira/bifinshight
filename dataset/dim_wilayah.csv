@@ -1,0 +1,42 @@
+id_wilayah,kode_wilayah,nama_wilayah
+1,001,Jawa
+2,002,Banten
+3,003,DKI Jakarta
+4,004,Jawa Barat
+5,005,Jawa Tengah
+6,006,DI Yogyakarta
+7,007,Jawa Timur
+8,008,Luar Jawa
+9,009,Nangroe Aceh Darussalam
+10,010,Sumatera Utara
+11,011,Sumatera Barat
+12,012,Riau
+13,013,Kepulauan Riau
+14,014,Kepulauan Bangka Belitung
+15,015,Jambi
+16,016,Sumatera Selatan
+17,017,Bengkulu
+18,018,Lampung
+19,019,Kalimantan Barat
+20,020,Kalimantan Tengah
+21,021,Kalimantan Utara
+22,022,Kalimantan Timur
+23,023,Kalimantan Selatan
+24,024,Sulawesi Utara
+25,025,Gorontalo
+26,026,Sulawesi Tengah
+27,027,Sulawesi Barat
+28,028,Sulawesi Selatan
+29,029,Sulawesi Tenggara
+30,030,Bali
+31,031,Nusa Tenggara Barat
+32,032,Nusa Tenggara Timur
+33,033,Maluku Utara
+34,034,Maluku
+35,035,Papua Barat
+36,036,Papua
+37,037,Papua Tengah
+38,038,Papua Pegunungan
+39,039,Papua Selatan
+40,040,Papua Barat Daya
+41,041,Luar Negeri
