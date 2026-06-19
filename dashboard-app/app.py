@@ -38,34 +38,12 @@ df_gender_filtered = apply_filters(data["fact_gender"])
 df_twp90_filtered = apply_filters(data["fact_twp90"])
 df_kerjasama_filtered = apply_filters(data["fact_kerjasama"])
 
-# ─── Header Dashboard Overview (Tugas Besar Milestone 3) ────────────────────────
+# ─── Header Dashboard Overview (simple) ───────────────────────────────────────
 st.markdown("""
-    <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 25px; border-radius: 16px; margin-bottom: 25px; border: 1px solid #334155; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
-            <div>
-                <h4 style="color: #38bdf8; margin: 0; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em;">TUGAS BESAR BUSINESS INTELLIGENCE</h4>
-                <h2 style="color: #ffffff; margin: 5px 0 0 0; font-weight: 850; font-size: 1.75rem; letter-spacing: -0.02em; line-height: 1.2;">Milestone 3 - Dashboard Analisis LPBBTI 2025</h2>
-                <p style="color: #94a3b8; margin: 5px 0 0 0; font-size: 0.9rem; font-weight: 500;">Perancangan Data Warehouse & Visualisasi Interaktif untuk Pengawasan Fintech Lending</p>
-            </div>
-            <div style="background: rgba(255, 255, 255, 0.05); padding: 12px 20px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1);">
-                <span style="color: #94a3b8; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; display: block; letter-spacing: 0.05em;">Dosen Pengampu</span>
-                <span style="color: #ffffff; font-size: 0.875rem; font-weight: 700; display: block;">Ullya Mega Wahyuni, M.Kom</span>
-                <span style="color: #64748b; font-size: 0.7rem; display: block; margin-top: 1px;">NIP. 199011032019032008</span>
-            </div>
-        </div>
-        <hr style="border-color: rgba(255,255,255,0.1); margin: 15px 0;" />
-        <div style="display: flex; gap: 25px; flex-wrap: wrap; color: #cbd5e1; font-size: 0.825rem; font-weight: 500;">
-            <div>\U0001F464 <b>Ketua Tim:</b> Olivia Delisa (2311527001)</div>
-            <div>\U0001F465 <b>Anggota:</b> Naila Khaira Ahmad (2311523035)</div>
-            <div>\U0001F465 <b>Anggota:</b> Nabila Nurfatihatul Laila (2311522023)</div>
-        </div>
-    </div>
-    <div style="margin-bottom: 20px;">
-        <p style="color: #475569; font-size: 1.05rem; margin-top: 0; font-weight: 500;">
-            Pusat monitoring nasional terintegrasi untuk penyaluran pembiayaan, risiko kredit macet (TWP90), serta profil demografis penerima dana fintech lending Indonesia.
-        </p>
-    </div>
-""", unsafe_allow_html=True)
+### Dashboard Analisis LPBBTI 2025
+
+Pusat monitoring nasional terintegrasi untuk penyaluran pembiayaan, risiko kredit macet (TWP90), serta profil demografis penerima dana fintech lending Indonesia.
+""")
 
 # ─── Perhitungan Metrik Utama (KPI) - Logika Point-in-Time ─────────────────────
 # Tentukan bulan terbaru masing-masing data terfilter (karena ada dataset yang tidak lengkap periodenya seperti TWP90)
@@ -99,13 +77,17 @@ else:
     df_twp90_latest = pd.DataFrame()
     avg_twp90 = 0
 
+# Hapus kategori agregat wilayah yang tidak valid
+if not df_twp90_filtered.empty and "nama_wilayah" in df_twp90_filtered.columns:
+    df_twp90_filtered = df_twp90_filtered[~df_twp90_filtered["nama_wilayah"].isin(["Jawa", "Luar Jawa"]) ]
+
 # Tampilkan KPI Cards dalam 4 kolom
 col1, col2, col3, col4 = st.columns(4)
 
 with col1:
     render_kpi_card(
         title="Total Outstanding",
-        value=f"Rp {total_outstanding/1_000_000:,.2f} T",
+        value=f"Rp {total_outstanding/1_000_000:,.2f} M",
         subtitle=f"Posisi: {latest_industri_month}" if latest_industri_month else "Tidak ada data"
     )
 
@@ -117,8 +99,7 @@ with col2:
     )
 
 with col3:
-    status_twp = "<span class='badge-low'>Aman</span>" if avg_twp90 <= 2.0 else \
-                 ("<span class='badge-med'>Sedang</span>" if avg_twp90 <= 5.0 else "<span class='badge-high'>Bahaya</span>")
+    status_twp = "Aman" if avg_twp90 <= 2.0 else ("Sedang" if avg_twp90 <= 5.0 else "Bahaya")
     render_kpi_card(
         title="Rerata TWP90 Wilayah",
         value=f"{avg_twp90:.2f}%",
@@ -134,43 +115,33 @@ with col4:
 
 # ─── Panel Insight Bisnis Dinamis ──────────────────────────────────────────────
 if not latest_industri_month:
-    insight_html = "<li>Data untuk periode terpilih belum tersedia. Silakan periksa filter Anda.</li>"
+    insight_text = "Data untuk periode terpilih belum tersedia. Silakan periksa filter Anda."
 else:
     dom_segment = df_industri_latest.groupby("nama_jenis_industri")["jumlah_outstanding"].sum().idxmax() if not df_industri_latest.empty else "Perseorangan"
-    insight_html = (
-        f"<li><b>Tren Pertumbuhan Outstanding:</b> Posisi outstanding terakhir pada <b>{latest_industri_month}</b> tercatat sebesar <b>Rp {total_outstanding/1_000_000:,.2f} T</b>. Penyaluran pendanaan ini didominasi oleh segmen <b>{dom_segment}</b> yang memiliki kontribusi terbesar.</li>"
-        f"<li><b>Kepatuhan Risiko OJK:</b> Rata-rata tingkat wanprestasi 90 hari (TWP90) wilayah pada posisi data terbaru (<b>{latest_twp90_month if latest_twp90_month else 'N/A'}</b>) adalah sebesar <b>{avg_twp90:.2f}%</b>. Secara nasional, posisi ini masih berada dalam batas toleransi aman OJK (&lt; 5.0%), namun terdapat variasi risiko yang signifikan antar provinsi.</li>"
-        f"<li><b>Kualitas Portofolio Debitur:</b> Rasio kolektibilitas lancar debitur pada <b>{latest_gender_month}</b> tercatat sebesar <b>{pct_lancar:.1f}%</b>, menunjukkan bahwa mayoritas debitur memiliki track record pembayaran yang sangat sehat.</li>"
-    )
+    insight_text = (
+        f"Tren Pertumbuhan Outstanding: Posisi outstanding terakhir pada {latest_industri_month} tercatat sebesar Rp {total_outstanding/1_000_000:,.2f} M. Penyaluran pendanaan ini didominasi oleh segmen {dom_segment}.\n\n"
+        f"Kepatuhan Risiko OJK: Rata-rata tingkat wanprestasi 90 hari (TWP90) posisi terbaru ({latest_twp90_month if latest_twp90_month else 'N/A'}) adalah {avg_twp90:.2f}%. Terdapat variasi risiko antar provinsi.\n\n"
+        f"Kualitas Portofolio Debitur: Rasio kolektibilitas lancar debitur pada {latest_gender_month} tercatat sebesar {pct_lancar:.1f}%.")
 
-st.markdown(f"""
-<div class="insight-card">
-    <div class="insight-header">
-        <span>\U0001F4A1</span> <b>Analisis Keuangan & Insight Utama ({st.session_state.get("filter_type", "Bulanan")})</b>
-    </div>
-    <div class="insight-body">
-        <ul>
-            {insight_html}
-        </ul>
-    </div>
-</div>
-""", unsafe_allow_html=True)
+st.markdown("**Analisis Keuangan & Insight Utama**")
+st.write(insight_text)
 
 # ─── Baris Visualisasi 1: Analisis Outstanding & Kategori ─────────────────────
-st.markdown('<div class="section-title">Ringkasan Portofolio Outstanding & Penerima Dana</div>', unsafe_allow_html=True)
+st.markdown('### Ringkasan Portofolio Outstanding & Penerima Dana')
 col_left, col_right = st.columns([2, 1])
 
 with col_left:
     if not df_industri_filtered.empty:
-        # Line chart tren total outstanding per bulan
+        # Line chart tren total outstanding per bulan (skala Triliun)
         tren_df = df_industri_filtered.groupby("bulan")["jumlah_outstanding"].sum().reset_index()
+        tren_df["jumlah_outstanding_tril"] = tren_df["jumlah_outstanding"] / 1_000_000
         fig_outstanding = px.line(
-            tren_df, 
-            x="bulan", 
-            y="jumlah_outstanding",
+            tren_df,
+            x="bulan",
+            y="jumlah_outstanding_tril",
             markers=True,
             title="Tren Total Outstanding Pembiayaan Bulanan (Miliar Rp)",
-            labels={"bulan": "Periode", "jumlah_outstanding": "Outstanding (Juta Rp)"},
+            labels={"bulan": "Periode", "jumlah_outstanding_tril": "Outstanding (Rp M)"},
             color_discrete_sequence=["#38bdf8"]
         )
         fig_outstanding.update_layout(
@@ -190,12 +161,13 @@ with col_right:
     # Pie chart jenis industri (menggunakan data terbaru)
     if not df_industri_filtered.empty:
         industri_df = df_industri_latest.groupby("nama_jenis_industri")["jumlah_outstanding"].sum().reset_index()
+        industri_df["jumlah_outstanding_tril"] = industri_df["jumlah_outstanding"] / 1_000_000
         fig_industri = px.pie(
             industri_df,
-            values="jumlah_outstanding",
+            values="jumlah_outstanding_tril",
             names="nama_jenis_industri",
             hole=0.55,
-            title="Komposisi Penerima Outstanding",
+            title="Komposisi Penerima Outstanding (Miliar Rp)",
             color_discrete_sequence=["#1e3a5f", "#38bdf8"]
         )
         fig_industri.update_layout(
@@ -210,7 +182,7 @@ with col_right:
         st.info("Pilih periode di sidebar untuk menampilkan diagram industri.")
 
 # ─── Baris Visualisasi 2: Peta Risiko & Kerjasama ──────────────────────────────
-st.markdown('<div class="section-title">Peta Risiko Wanprestasi & Kerjasama Pemerintah</div>', unsafe_allow_html=True)
+st.markdown('### Peta Risiko Wanprestasi & Kerjasama Pemerintah')
 col_l2, col_r2 = st.columns([1, 1])
 
 with col_l2:
@@ -267,19 +239,21 @@ with col_r2:
         st.info("Tidak ada data kerjasama.")
 
 # ─── Baris 3: Tabel Data Ringkas ───────────────────────────────────────────────
-st.markdown('<div class="section-title">Tabel Data Master Outstanding Bulanan</div>', unsafe_allow_html=True)
+st.markdown('### Tabel Data Master Outstanding Bulanan')
 if not df_industri_filtered.empty:
     tbl_df = df_industri_filtered.groupby(["bulan", "kuartal", "nama_jenis_industri"])["jumlah_outstanding"].sum().reset_index()
     tbl_df = tbl_df.sort_values(["bulan", "jumlah_outstanding"], ascending=[False, False])
-    tbl_df.columns = ["Bulan", "Kuartal", "Jenis Industri", "Outstanding (Rp Juta)"]
+    tbl_df["Outstanding (Rp M)"] = tbl_df["jumlah_outstanding"] / 1_000_000
+    tbl_df = tbl_df.drop(columns=["jumlah_outstanding"]) 
+    tbl_df.columns = ["Bulan", "Kuartal", "Jenis Industri", "Outstanding (Rp M)"]
     
     st.dataframe(
         tbl_df,
         use_container_width=True,
         hide_index=True,
         column_config={
-            "Outstanding (Rp Juta)": st.column_config.NumberColumn(
-                format="%,.0f"
+            "Outstanding (Rp M)": st.column_config.NumberColumn(
+                format="%,.2f"
             )
         }
     )
@@ -287,10 +261,5 @@ else:
     st.warning("Data tidak tersedia untuk ditampilkan.")
 
 # ─── Footer ────────────────────────────────────────────────────────────────────
-st.markdown("""
-    <hr style="margin-top: 30px; margin-bottom: 15px; border-color: #cbd5e1;" />
-    <div style="display: flex; justify-content: space-between; align-items: center; color: #94a3b8; font-size: 0.8rem;">
-        <div>Otoritas Dashboard P2P Lending Indonesia © 2026</div>
-        <div>Sistem Informasi Akademik Analisis Bisnis (BI)</div>
-    </div>
-""", unsafe_allow_html=True)
+st.markdown("---")
+st.markdown("Otoritas Dashboard P2P Lending Indonesia © 2026 — Sistem Informasi Akademik Analisis Bisnis (BI)")

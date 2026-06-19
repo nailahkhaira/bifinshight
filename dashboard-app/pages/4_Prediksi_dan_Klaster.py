@@ -68,8 +68,6 @@ PROVINCE_COORDS = {
     "Papua Pegunungan": (-4.0000, 139.5000),
     "Papua Selatan": (-7.5000, 140.0000),
     "Papua Barat Daya": (-1.1000, 131.5000),
-    "Jawa": (-7.3000, 109.8000),
-    "Luar Jawa": (-2.0000, 115.0000),
 }
 
 # ─── Muat Data ────────────────────────────────────────────────────────────────
@@ -85,24 +83,12 @@ render_sidebar(data)
 
 # Terapkan filter ke data TWP90
 df_twp90_filtered = apply_filters(data["fact_twp90"])
+# Hapus kategori agregat yang tidak valid seperti 'Jawa' atau 'Luar Jawa'
+if not df_twp90_filtered.empty and "nama_wilayah" in df_twp90_filtered.columns:
+    df_twp90_filtered = df_twp90_filtered[~df_twp90_filtered["nama_wilayah"].isin(["Jawa", "Luar Jawa"])]
 
-# Tim & Project Info Breadcrumb
-st.markdown("""
-    <div style="background-color: #f1f5f9; padding: 10px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 0.8rem; color: #475569; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-        <div><b>Tugas Besar BI (Milestone 3):</b> Olivia Delisa | Naila Khaira Ahmad | Nabila Nurfatihatul Laila</div>
-        <div style="font-weight: 600; color: #0284c7;">Dosen: Ullya Mega Wahyuni, M.Kom</div>
-    </div>
-""", unsafe_allow_html=True)
-
-# ─── Header Halaman ───────────────────────────────────────────────────────────
-st.markdown("""
-    <div style="margin-bottom: 25px;">
-        <h1 style="color: #0f172a; font-weight: 850; margin-bottom: 5px; letter-spacing: -0.02em;">Prediksi dan Klasterisasi Risiko</h1>
-        <p style="color: #64748b; font-size: 1.05rem; margin-top: 0; font-weight: 500;">
-            Pemodelan prediktif tren kredit nasional, pengelompokan wilayah berdasarkan indikator risiko, dan visualisasi pemetaan geografis Indonesia.
-        </p>
-    </div>
-""", unsafe_allow_html=True)
+st.markdown('### Prediksi dan Klasterisasi Risiko')
+st.write('Pemodelan prediktif tren kredit nasional, pengelompokan wilayah berdasarkan indikator risiko, dan visualisasi pemetaan geografis Indonesia.')
 
 # ─── PETA SEBARAN GEOGRAFIS INDONESIA ──────────────────────────────────────────
 # ─── PRE-CALCULATIONS (FORECASTING & CLUSTERING) FOR INSIGHTS ──────────────────
@@ -220,7 +206,7 @@ if not df_twp90_filtered.empty:
         low_risk_provs = clust_df[clust_df["Kategori Kerawanan"] == "Kerawanan Rendah"]["nama_wilayah"].tolist()
 
 # ─── PETA SEBARAN GEOGRAFIS INDONESIA ──────────────────────────────────────────
-st.markdown('<div class="section-title">Peta Risiko Kredit Geografis Indonesia</div>', unsafe_allow_html=True)
+    st.markdown('**Peta Risiko Kredit Geografis Indonesia**')
 
 if not df_twp90_filtered.empty:
     map_df = df_twp90_filtered.groupby("nama_wilayah")["twp90"].mean().reset_index()
@@ -268,53 +254,48 @@ else:
 latest_month = df_twp90_filtered["bulan"].max() if not df_twp90_filtered.empty else None
 
 if not latest_month:
-    insight_html = "<li>Data untuk periode terpilih belum tersedia. Silakan periksa filter Anda.</li>"
+    insight_text = "Data untuk periode terpilih belum tersedia. Silakan periksa filter Anda."
 else:
     list_high_provs = ", ".join(high_risk_provs) if high_risk_provs else "Tidak ada"
-    insight_html = f"""
-    <li><b>Proyeksi Tren Outstanding Pembiayaan:</b> Berdasarkan tren historis, total outstanding bulan depan diproyeksikan akan <b>{out_trend_dir}</b> menjadi sekitar <b>Rp {val_pred/1_000_000:,.2f} T</b> (posisi terakhir Rp {hist_industri['jumlah_outstanding'].iloc[-1]/1_000_000:,.2f} T).</li>
-    <li><b>Proyeksi Tren Risiko Kredit:</b> Proyeksi rata-rata TWP90 nasional untuk bulan depan diperkirakan akan <b>{twp_trend_dir}</b> di angka <b>{val_pred_twp:.2f}%</b>. Hal ini menunjukkan indikasi stabilitas yang patut dipantau agar tetap di bawah batas aman OJK (5.0%).</li>
-    <li><b>Hasil Klaster Risiko Wilayah:</b> Dari analisis pengelompokan wilayah, terdapat <b>{len(high_risk_provs)} provinsi</b> yang digolongkan dalam <b>Klaster Kerawanan Tinggi</b> (yaitu: {list_high_provs}). Provinsi-provinsi ini memiliki rata-rata TWP90 tinggi disertai volatilitas bulanan yang fluktuatif, sehingga memerlukan evaluasi penyaluran limit dana baru.</li>
-    """
+    insight_text = (
+        f"Proyeksi Tren Outstanding Pembiayaan: Berdasarkan tren historis, total outstanding bulan depan diproyeksikan akan {out_trend_dir} menjadi sekitar Rp {val_pred/1_000_000:,.2f} M (posisi terakhir Rp {hist_industri['jumlah_outstanding'].iloc[-1]/1_000_000:,.2f} M).\n\n"
+        f"Proyeksi Tren Risiko Kredit: Proyeksi rata-rata TWP90 nasional untuk bulan depan diperkirakan akan {twp_trend_dir} di angka {val_pred_twp:.2f}%.\n\n"
+        f"Hasil Klaster Risiko Wilayah: Dari analisis pengelompokan wilayah, terdapat {len(high_risk_provs)} provinsi yang digolongkan dalam Klaster Kerawanan Tinggi (yaitu: {list_high_provs}).")
 
-st.markdown(f"""
-    <div class="insight-card">
-        <div class="insight-header">
-            <span>\U0001F4A1</span> <b>Analisis Prediktif & Hasil Klasterisasi Wilayah ({st.session_state.get("filter_type", "Bulanan")})</b>
-        </div>
-        <div class="insight-body">
-            <ul>
-                {insight_html}
-            </ul>
-        </div>
-    </div>
-""", unsafe_allow_html=True)
+st.markdown("**Analisis Prediktif & Hasil Klasterisasi Wilayah**")
+st.write(insight_text)
 
 # ─── PREDIKSI TREN KREDIT (FORECASTING) ────────────────────────────────────────
-st.markdown('<div class="section-title">Prediksi Tren Outstanding & Risiko TWP90 Nasional</div>', unsafe_allow_html=True)
+st.markdown('### Prediksi Tren Outstanding & Risiko TWP90 Nasional')
 col_l, col_r = st.columns(2)
 
 with col_l:
     if not hist_industri.empty:
         st.metric(
             label=f"Proyeksi Outstanding Bulan Depan ({next_b})",
-            value=f"Rp {val_pred/1_000_000:,.2f} T",
-            delta=f"{(val_pred - past_out['Nilai'].iloc[-1])/1_000_000:,.2f} T (Tren Linear)"
+            value=f"Rp {val_pred/1_000_000:,.2f} M",
+            delta=f"{(val_pred - past_out['Nilai'].iloc[-1])/1_000_000:,.2f} M (Tren Linear)"
         )
         
+        # Siapkan data plot dalam skala Triliun
+        past_plot = past_out.copy()
+        past_plot['Nilai_tril'] = past_plot['Nilai'] / 1_000_000
+        pred_plot = pred_out.copy()
+        pred_plot['Nilai_tril'] = pred_plot['Nilai'] / 1_000_000
+
         fig_pred_out = go.Figure()
         fig_pred_out.add_trace(go.Scatter(
-            x=past_out["Bulan"],
-            y=past_out["Nilai"],
+            x=past_plot["Bulan"],
+            y=past_plot["Nilai_tril"],
             mode="lines+markers",
             name="Historis",
             line=dict(color="#1e3a5f", width=3)
         ))
         
-        connect_df = pd.concat([past_out.tail(1), pred_out], ignore_index=True)
+        connect_df = pd.concat([past_plot.tail(1), pred_plot], ignore_index=True)
         fig_pred_out.add_trace(go.Scatter(
             x=connect_df["Bulan"],
-            y=connect_df["Nilai"],
+            y=connect_df["Nilai_tril"],
             mode="lines+markers",
             name="Prediksi",
             line=dict(color="#38bdf8", width=3, dash="dash")
@@ -324,12 +305,12 @@ with col_l:
             template="plotly_white",
             title="Model Tren Linear Outstanding Pembiayaan",
             xaxis_title="Periode",
-            yaxis_title="Outstanding (Rp Juta)",
+            yaxis_title="Outstanding (Rp M)",
             height=300,
             margin=dict(l=40, r=40, t=50, b=40),
             title_font=dict(size=13, color="#0f172a", family="sans-serif", weight="bold"),
             xaxis=dict(showgrid=True, gridcolor="#f1f5f9"),
-            yaxis=dict(showgrid=True, gridcolor="#f1f5f9", tickformat=",.0f")
+            yaxis=dict(showgrid=True, gridcolor="#f1f5f9", tickformat=",.2f")
         )
         st.plotly_chart(fig_pred_out, use_container_width=True)
 
@@ -382,7 +363,7 @@ with col_r:
         st.plotly_chart(fig_pred_twp, use_container_width=True)
 
 # ─── KLASTERISASI RISIKO WILAYAH (CUSTOM K-MEANS) ─────────────────────────────
-st.markdown('<div class="section-title">Klasterisasi Risiko Wilayah Provinsi</div>', unsafe_allow_html=True)
+    st.markdown('**Klasterisasi Risiko Wilayah Provinsi**')
 st.write("Mengelompokkan provinsi di Indonesia menjadi 3 tingkat kerawanan berdasarkan **Rata-rata Tingkat TWP90** dan **Volatilitas Risiko** (Standard Deviasi) sepanjang tahun berjalan.")
 
 if not df_twp90_filtered.empty:

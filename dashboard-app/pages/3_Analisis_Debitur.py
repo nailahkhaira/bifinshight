@@ -41,23 +41,8 @@ render_sidebar(data)
 df_gender_filtered = apply_filters(data["fact_gender"])
 df_usia_filtered = apply_filters(data["fact_usia"])
 
-# Tim & Project Info Breadcrumb
-st.markdown("""
-    <div style="background-color: #f1f5f9; padding: 10px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 0.8rem; color: #475569; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-        <div><b>Tugas Besar BI (Milestone 3):</b> Olivia Delisa | Naila Khaira Ahmad | Nabila Nurfatihatul Laila</div>
-        <div style="font-weight: 600; color: #0284c7;">Dosen: Ullya Mega Wahyuni, M.Kom</div>
-    </div>
-""", unsafe_allow_html=True)
-
-# ─── Header Halaman ───────────────────────────────────────────────────────────
-st.markdown("""
-    <div style="margin-bottom: 25px;">
-        <h1 style="color: #0f172a; font-weight: 850; margin-bottom: 5px; letter-spacing: -0.02em;">Analisis Demografi Debitur</h1>
-        <p style="color: #64748b; font-size: 1.05rem; margin-top: 0; font-weight: 500;">
-            Mengidentifikasi sebaran debitur berdasarkan segmen jenis kelamin dan kelompok umur untuk mengukur kualitas pengembalian dana.
-        </p>
-    </div>
-""", unsafe_allow_html=True)
+st.markdown("### Analisis Demografi Debitur")
+st.write("Mengidentifikasi sebaran debitur berdasarkan segmen jenis kelamin dan kelompok umur untuk mengukur kualitas pengembalian dana.")
 
 # ─── Perhitungan Metrik - Logika Point-in-Time ─────────────────────────────────
 latest_month = df_gender_filtered["bulan"].max() if not df_gender_filtered.empty else None
@@ -138,29 +123,18 @@ if latest_month:
 
 # ─── Panel Insight Bisnis Dinamis ──────────────────────────────────────────────
 if not latest_month:
-    insight_html = "<li>Data untuk periode terpilih belum tersedia. Silakan periksa filter Anda.</li>"
+    insight_text = "Data untuk periode terpilih belum tersedia. Silakan periksa filter Anda."
 else:
-    insight_html = f"""
-    <li><b>Pangsa Pasar Usia Produktif:</b> Segmen debitur didominasi secara signifikan oleh kelompok usia <b>{top_usia_name}</b> yang mencakup <b>{pct_top_usia:.1f}%</b> dari total rekening aktif. Hal ini menunjukkan adaptasi teknologi keuangan yang sangat tinggi pada kelompok usia muda/produktif.</li>
-    <li><b>Kualitas Kredit per Gender:</b> {npl_gender_info} Hal ini mengindikasikan pentingnya strategi penilaian kredit berbasis karakteristik perilaku debitur per gender.</li>
-    <li><b>Kualitas Kredit per Kelompok Usia:</b> {npl_usia_info} Kelompok ini biasanya membutuhkan edukasi finansial yang lebih intensif atau pengetatan limit kredit guna mengendalikan laju gagal bayar.</li>
-    """
+    insight_text = (
+        f"Pangsa Pasar Usia Produktif: Segmen debitur didominasi oleh kelompok usia {top_usia_name} yang mencakup {pct_top_usia:.1f}% dari total rekening aktif.\n\n"
+        f"Kualitas Kredit per Gender: {npl_gender_info} \n\n"
+        f"Kualitas Kredit per Kelompok Usia: {npl_usia_info}")
 
-st.markdown(f"""
-    <div class="insight-card">
-        <div class="insight-header">
-            <span>\U0001F4A1</span> <b>Analisis Demografi & Insight Utama ({st.session_state.get("filter_type", "Bulanan")})</b>
-        </div>
-        <div class="insight-body">
-            <ul>
-                {insight_html}
-            </ul>
-        </div>
-    </div>
-""", unsafe_allow_html=True)
+st.markdown("**Analisis Demografi & Insight Utama**")
+st.write(insight_text)
 
 # ─── Baris 1: Analisis Berdasarkan Gender ─────────────────────────────────────
-st.markdown('<div class="section-title">Analisis Kualitas Pembiayaan Berdasarkan Gender</div>', unsafe_allow_html=True)
+st.markdown('### Analisis Kualitas Pembiayaan Berdasarkan Gender')
 col_gl, col_gr = st.columns([3, 2])
 
 # Urutan Kualitas Pembiayaan standar OJK
@@ -226,7 +200,7 @@ with col_gr:
         st.plotly_chart(fig_g_pie, use_container_width=True)
 
 # ─── Baris 2: Analisis Berdasarkan Kelompok Usia ────────────────────────────────
-st.markdown('<div class="section-title">Analisis Kualitas Pembiayaan Berdasarkan Usia</div>', unsafe_allow_html=True)
+st.markdown('### Analisis Kualitas Pembiayaan Berdasarkan Usia')
 col_ul, col_ur = st.columns([3, 2])
 
 with col_ul:
@@ -275,7 +249,7 @@ with col_ur:
         st.plotly_chart(fig_u_pie, use_container_width=True)
 
 # ─── Tabel Data Ringkasan Demografi ─────────────────────────────────────────────
-st.markdown('<div class="section-title">Tabel Detail Kualitas Rekening per Segmen Demografi</div>', unsafe_allow_html=True)
+st.markdown('### Tabel Detail Kualitas Rekening per Segmen Demografi')
 if not df_gender_filtered.empty and not df_usia_filtered.empty:
     tab1, tab2 = st.tabs(["Sebaran Kualitas per Gender", "Sebaran Kualitas per Kelompok Usia"])
     

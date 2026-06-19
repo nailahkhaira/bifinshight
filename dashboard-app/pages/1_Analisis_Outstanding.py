@@ -41,13 +41,7 @@ render_sidebar(data)
 df_pemberi_filtered = apply_filters(data["fact_pemberi"])
 df_industri_filtered = apply_filters(data["fact_industri"])
 
-# Tim & Project Info Breadcrumb
-st.markdown("""
-    <div style="background-color: #f1f5f9; padding: 10px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 0.8rem; color: #475569; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-        <div><b>Tugas Besar BI (Milestone 3):</b> Olivia Delisa | Naila Khaira Ahmad | Nabila Nurfatihatul Laila</div>
-        <div style="font-weight: 600; color: #0284c7;">Dosen: Ullya Mega Wahyuni, M.Kom</div>
-    </div>
-""", unsafe_allow_html=True)
+st.markdown("### Analisis Outstanding Pembiayaan")
 
 # ─── Header Halaman ─────────────────────────────────────────────────────# ─── Perhitungan Metrik - Logika Point-in-Time ─────────────────────────────────
 latest_month = df_pemberi_filtered["bulan"].max() if not df_pemberi_filtered.empty else None
@@ -74,7 +68,7 @@ period_lbl = f"Posisi: {latest_month}" if latest_month else "Tidak ada data"
 with col1:
     render_kpi_card(
         title="Total Outstanding Portofolio",
-        value=f"Rp {total_outstanding_real/1_000_000:,.2f} T",
+            value=f"Rp {total_outstanding_real/1_000_000:,.2f} M",
         subtitle=period_lbl
     )
 with col2:
@@ -94,32 +88,21 @@ st.markdown("")
 
 # ─── Panel Insight Bisnis Dinamis ──────────────────────────────────────────────
 if not latest_month:
-    insight_html = "<li>Data untuk periode terpilih belum tersedia. Silakan periksa filter Anda.</li>"
+    insight_text = "Data untuk periode terpilih belum tersedia. Silakan periksa filter Anda."
 else:
     top_lender_cat = df_pemberi_latest.groupby("nama_kategori_pemberi")["jumlah_outstanding"].sum().idxmax() if not df_pemberi_latest.empty else "-"
     top_borrower_ind = df_industri_latest.groupby("nama_jenis_industri")["jumlah_outstanding"].sum().idxmax() if not df_industri_latest.empty else "Perseorangan"
-    insight_html = f"""
-    <li><b>Total Portofolio Aktif:</b> Nilai total outstanding portofolio industri pada <b>{latest_month}</b> tercatat sebesar <b>Rp {total_outstanding_real/1_000_000:,.2f} T</b>.</li>
-    <li><b>Struktur Kewarganegaraan Lender:</b> Jumlah rekening pemberi dana (lender) dalam negeri sangat mendominasi dengan porsi sebesar <b>{persen_dn:.1f}%</b> (<b>{dn:,.0f} Akun</b>), menunjukkan tingkat partisipasi lokal yang solid dibandingkan investor asing (<b>{100-persen_dn:.1f}%</b> atau <b>{ln:,.0f} Akun</b>).</li>
-    <li><b>Kategori Lender Teraktif:</b> Kontributor rekening pemberi dana terbesar adalah kategori <b>{top_lender_cat}</b>. Hal ini mengindikasikan segmentasi investor retail/perseorangan yang sangat dominan.</li>
-    <li><b>Distribusi Industri Penerima:</b> Penyaluran dana ke <b>{top_borrower_ind}</b> mencatat pertumbuhan yang konsisten dan menjadi motor penggerak utama pertumbuhan outstanding portofolio.</li>
-    """
+    insight_text = (
+        f"Total Portofolio Aktif: Nilai total outstanding portofolio industri pada {latest_month} tercatat sebesar Rp {total_outstanding_real/1_000_000:,.2f} M.\n\n"
+        f"Struktur Kewarganegaraan Lender: Jumlah rekening pemberi dana (lender) dalam negeri mendominasi dengan porsi {persen_dn:.1f}% ({dn:,.0f} Akun) dibandingkan investor asing ({100-persen_dn:.1f}% atau {ln:,.0f} Akun).\n\n"
+        f"Kategori Lender Teraktif: Kontributor terbesar adalah kategori {top_lender_cat}.\n\n"
+        f"Distribusi Industri Penerima: Penyaluran dana ke {top_borrower_ind} mencatat pertumbuhan yang konsisten dan menjadi motor penggerak utama pertumbuhan outstanding portofolio.")
 
-st.markdown(f"""
-    <div class="insight-card">
-        <div class="insight-header">
-            <span>\U0001F4A1</span> <b>Analisis Portofolio & Insight Utama ({st.session_state.get("filter_type", "Bulanan")})</b>
-        </div>
-        <div class="insight-body">
-            <ul>
-                {insight_html}
-            </ul>
-        </div>
-    </div>
-""", unsafe_allow_html=True)
+st.markdown("**Analisis Portofolio & Insight Utama**")
+st.write(insight_text)
 
 # ─── Baris 1: Tren per Kategori Pemberi ─────────────────────────────────────────
-st.markdown('<div class="section-title">Tren Jumlah Rekening Pemberi Dana Bulanan</div>', unsafe_allow_html=True)
+st.markdown('### Tren Jumlah Rekening Pemberi Dana Bulanan')
 if not df_pemberi_filtered.empty:
     tren_pemberi = df_pemberi_filtered.groupby(["bulan", "nama_kategori_pemberi"])["jumlah_outstanding"].sum().reset_index()
     
@@ -148,7 +131,7 @@ else:
     st.info("Pilih data periode di sidebar.")
 
 # ─── Baris 2: Komposisi Perbandingan & Proporsi ─────────────────────────────────
-st.markdown('<div class="section-title">Analisis Komposisi Kewarganegaraan Lender</div>', unsafe_allow_html=True)
+st.markdown('### Analisis Komposisi Kewarganegaraan Lender')
 col_a, col_b = st.columns([3, 2])
 
 with col_a:
@@ -201,15 +184,17 @@ with col_b:
         st.plotly_chart(fig_pie, use_container_width=True)
 
 # ─── Baris 3: Outstanding per Jenis Industri Penerima ────────────────────────────
-st.markdown('<div class="section-title">Distribusi Industri Penerima Dana</div>', unsafe_allow_html=True)
+st.markdown('### Distribusi Industri Penerima Dana')
 if not df_industri_filtered.empty:
+    df_area = df_industri_filtered.sort_values("bulan").copy()
+    df_area["jumlah_outstanding_tril"] = df_area["jumlah_outstanding"] / 1_000_000
     fig_area = px.area(
-        df_industri_filtered.sort_values("bulan"),
+        df_area,
         x="bulan",
-        y="jumlah_outstanding",
+        y="jumlah_outstanding_tril",
         color="nama_jenis_industri",
         title="Tren Penyaluran Dana: Akun Perseorangan vs Badan Usaha (Miliar Rp)",
-        labels={"bulan": "Periode", "jumlah_outstanding": "Outstanding (Rp Juta)", "nama_jenis_industri": "Tipe Penerima"},
+        labels={"bulan": "Periode", "jumlah_outstanding_tril": "Outstanding (Rp M)", "nama_jenis_industri": "Tipe Penerima"},
         color_discrete_map={"Perseorangan": "#1e3a5f", "Badan Usaha": "#38bdf8"}
     )
     fig_area.update_layout(
@@ -224,7 +209,7 @@ if not df_industri_filtered.empty:
     st.plotly_chart(fig_area, use_container_width=True)
 
 # ─── Tabel Detail Data ─────────────────────────────────────────────────────────
-st.markdown('<div class="section-title">Tabel Rincian Data Jumlah Rekening per Kategori</div>', unsafe_allow_html=True)
+    st.markdown('**Tabel Rincian Data Jumlah Rekening per Kategori**')
 if not df_pemberi_filtered.empty:
     tbl = df_pemberi_filtered.groupby(["bulan", "kewarganegaraan", "nama_kategori_pemberi"])["jumlah_outstanding"].sum().reset_index()
     tbl = tbl.sort_values(["bulan", "jumlah_outstanding"], ascending=[True, False])
@@ -245,4 +230,4 @@ st.markdown("""
     <div style="text-align: center; color: #94a3b8; font-size: 0.8rem;">
         Dashboard LPBBTI P2P Lending 2025 | Modul Outstanding Analisis
     </div>
-""", unsafe_allow_html=True)
+    """)

@@ -48,13 +48,8 @@ top_n = st.sidebar.slider("Jumlah Wilayah Teratas", 5, 30, 15)
 # Terapkan filter ke dataframe
 df_twp90_filtered = apply_filters(data["fact_twp90"])
 
-# Tim & Project Info Breadcrumb
-st.markdown("""
-    <div style="background-color: #f1f5f9; padding: 10px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 0.8rem; color: #475569; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-        <div><b>Tugas Besar BI (Milestone 3):</b> Olivia Delisa | Naila Khaira Ahmad | Nabila Nurfatihatul Laila</div>
-        <div style="font-weight: 600; color: #0284c7;">Dosen: Ullya Mega Wahyuni, M.Kom</div>
-    </div>
-""", unsafe_allow_html=True)
+st.markdown('### Analisis Risiko Kredit & TWP90')
+st.write('Menyajikan tingkat wanprestasi di atas 90 hari (TWP90) tingkat provinsi serta kepatuhannya terhadap ambang batas OJK.')
 
 def classify_risk(v):
     if v >= risk_thresh:
@@ -117,7 +112,7 @@ with col3:
         subtitle=f"Ambang batas ≥ {risk_thresh:.1f}%"
     )
 with col4:
-    status_ojk = "<span class='badge-low'>Aman</span>" if max_twp <= 5.0 else "<span class='badge-high'>Warning</span>"
+    status_ojk = "Aman" if max_twp <= 5.0 else "Warning"
     render_kpi_card(
         title="Batas Kepatuhan OJK",
         value="Max 5.00%",
@@ -132,30 +127,19 @@ if latest_month and not df_twp90_latest.empty:
     wil_over_5 = df_twp90_latest[df_twp90_latest["twp90"] > 5.0]["nama_wilayah"].tolist()
 
 if not latest_month:
-    insight_html = "<li>Data untuk periode terpilih belum tersedia. Silakan periksa filter Anda.</li>"
+    insight_text = "Data untuk periode terpilih belum tersedia. Silakan periksa filter Anda."
 else:
     list_wil = ", ".join(wil_over_5) if wil_over_5 else "Tidak ada (Semua wilayah patuh/aman)"
-    insight_html = f"""
-    <li><b>Rerata Risiko Wilayah:</b> Rata-rata TWP90 berada di angka <b>{avg_twp:.2f}%</b> pada periode <b>{latest_month}</b>. Secara umum, industri pembiayaan P2P Lending masih terkendali, namun kewaspadaan perlu ditingkatkan untuk wilayah tertentu.</li>
-    <li><b>Pelanggaran Batas OJK:</b> Terdapat <b>{len(wil_over_5)} provinsi</b> yang melampaui batas aman 5.0% dari OJK. Provinsi-provinsi tersebut adalah: <b>{list_wil}</b>. Wilayah ini memerlukan pemantauan ketat dan pengetatan kriteria penyaluran pinjaman.</li>
-    <li><b>Konsentrasi Kerawanan Terbesar:</b> Tingkat risiko tertinggi tercatat di provinsi <b>{max_wil}</b> dengan nilai TWP90 mencapai <b>{max_twp:.2f}%</b>. Hal ini menunjukkan kerawanan kredit yang tinggi di area tersebut yang bisa disebabkan oleh faktor ekonomi lokal atau kegagalan sektor industri dominan setempat.</li>
-    """
+    insight_text = (
+        f"Rerata Risiko Wilayah: Rata-rata TWP90 berada di angka {avg_twp:.2f}% pada periode {latest_month}.\n\n"
+        f"Pelanggaran Batas OJK: Terdapat {len(wil_over_5)} provinsi yang melampaui batas aman 5.0% dari OJK. Provinsi-provinsi tersebut adalah: {list_wil}.\n\n"
+        f"Konsentrasi Kerawanan Terbesar: Tingkat risiko tertinggi tercatat di provinsi {max_wil} dengan nilai TWP90 mencapai {max_twp:.2f}%.")
 
-st.markdown(f"""
-    <div class="insight-card">
-        <div class="insight-header">
-            <span>\U0001F4A1</span> <b>Analisis Risiko & Insight Utama ({st.session_state.get("filter_type", "Bulanan")})</b>
-        </div>
-        <div class="insight-body">
-            <ul>
-                {insight_html}
-            </ul>
-        </div>
-    </div>
-""", unsafe_allow_html=True)
+st.markdown("**Analisis Risiko & Insight Utama**")
+st.write(insight_text)
 
 # ─── Baris 1: Bar Chart per Wilayah ───────────────────────────────────────────
-st.markdown('<div class="section-title">Tingkat TWP90 Rata-rata per Provinsi</div>', unsafe_allow_html=True)
+st.markdown('### Tingkat TWP90 Rata-rata per Provinsi')
 if not df_twp90_filtered.empty:
     agg_wil = df_twp90_filtered.groupby("nama_wilayah")["twp90"].mean().reset_index()
     agg_wil = agg_wil.sort_values("twp90", ascending=False).head(top_n)
@@ -193,7 +177,7 @@ else:
     st.info("Pilih filter di sidebar.")
 
 # ─── Baris 2: Tren TWP90 & Distribusi Risiko ────────────────────────────────────
-st.markdown('<div class="section-title">Tren Risiko Nasional & Distribusi Wilayah</div>', unsafe_allow_html=True)
+st.markdown('### Tren Risiko Nasional & Distribusi Wilayah')
 col_l, col_r = st.columns([2, 1])
 
 with col_l:
@@ -268,7 +252,7 @@ with col_r:
             st.plotly_chart(fig_pie, use_container_width=True)
 
 # ─── Baris 3: Heatmap Risiko Provinsi ──────────────────────────────────────────
-st.markdown('<div class="section-title">Heatmap Kepadatan TWP90 - Periode vs Provinsi (Top 15 Teratas)</div>', unsafe_allow_html=True)
+st.markdown('### Heatmap Kepadatan TWP90 - Periode vs Provinsi (Top 15 Teratas)')
 if not df_twp90_filtered.empty:
     top15_wil = df_twp90_filtered.groupby("nama_wilayah")["twp90"].mean().nlargest(15).index.tolist()
     heat_df = df_twp90_filtered[df_twp90_filtered["nama_wilayah"].isin(top15_wil)]
@@ -298,7 +282,7 @@ if not df_twp90_filtered.empty:
         st.plotly_chart(fig_heat, use_container_width=True)
 
 # ─── Tabel Detail Risiko ──────────────────────────────────────────────────────
-st.markdown('<div class="section-title">Tabel Klasifikasi Risiko Berdasarkan Wilayah</div>', unsafe_allow_html=True)
+st.markdown('**Tabel Klasifikasi Risiko Berdasarkan Wilayah**')
 if not df_twp90_filtered.empty:
     tbl_risk = df_twp90_filtered.groupby("nama_wilayah").agg(
         twp_min=("twp90", "min"),
@@ -322,9 +306,5 @@ if not df_twp90_filtered.empty:
     )
 
 # ─── Footer ────────────────────────────────────────────────────────────────────
-st.markdown("""
-    <hr style="margin-top: 30px; margin-bottom: 15px; border-color: #cbd5e1;" />
-    <div style="text-align: center; color: #94a3b8; font-size: 0.8rem;">
-        Dashboard LPBBTI P2P Lending 2025 | Modul Pengawasan Risiko OJK
-    </div>
-""", unsafe_allow_html=True)
+st.markdown("---")
+st.markdown("Dashboard LPBBTI P2P Lending 2025 | Modul Pengawasan Risiko OJK")
